@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVESTHAUS | THE VAULT: MASTER EDITION</title>
+    
+    <!-- Core Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        html { scroll-behavior: smooth; }
+        
+        #root {
+            background-color: #020202 !important; 
+            color: #d4d4d8 !important;
+            font-family: 'Inter', sans-serif !important;
+            min-height: 100vh;
+            width: 100%;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body { 
+            background-color: #020202 !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        #root .font-mono { font-family: 'JetBrains+Mono', monospace !important; }
+
+        #root .active-glow {
+            box-shadow: 0 0 40px rgba(197, 160, 89, 0.15); 
+        }
+
+        #root .gold-text-glow {
+            text-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+        }
+
+        #root .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #c5a059;
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        #root section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 8rem 1.5rem;
+            max-width: 60rem;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #root h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white !important;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: -0.05em;
+            line-height: 1.1;
+            margin-bottom: 2.5rem;
+        }
+
+        #root h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #c5a059 !important;
+            text-transform: uppercase;
+            font-style: italic;
+            margin-top: 4rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #c5a059;
+            padding-left: 1.5rem;
+        }
+
+        #root h4 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white !important;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        #root p {
+            font-size: 1.1rem;
+            color: #a1a1aa !important;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        #root strong {
+            color: white !important;
+            font-weight: 800;
+        }
+
+        #root .interactive-box {
+            background: #080808;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            width: 100%;
+            margin: 3rem 0;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        #root .visual-card {
+            border-radius: 2rem;
+            background: #050505;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0;
+            margin: 2rem 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #root .master-sidebar {
+            background: rgba(197, 160, 89, 0.03);
+            border-left: 3px solid #c5a059;
+            padding: 2.5rem;
+            margin: 4rem 0;
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        #root .strategy-card {
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 2.5rem;
+            margin: 2rem 0;
+            border-radius: 1rem;
+        }
+
+        #root .psychology-card {
+            background: rgba(14, 165, 233, 0.03);
+            border-left: 3px solid #0ea5e9;
+            padding: 2.5rem;
+            margin: 4rem 0;
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        #root .lesson-marker {
+            display: inline-block;
+            font-family: 'JetBrains+Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: #020202;
+            background: #c5a059;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        #root .pro-tip {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c5a059;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .slider-custom {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .slider-custom::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #c5a059;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #c5a059;
+            border: 3px solid #000;
+        }
+
+        #root .path-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 4s forwards ease-out;
+        }
+
+        @keyframes drawPath { to { stroke-dashoffset: 0; } }
+
+        @media (max-width: 768px) {
+            #root h2 { font-size: 2.2rem; }
+            #root section { padding: 4rem 1rem; }
+            #root .interactive-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        const Icon = ({ name, size = 20, className = "", style = {} }) => {
+            const iconData = window.lucide ? window.lucide.icons[name] : null;
+            if (!iconData) return null;
+            const children = iconData[2] || [];
+            return (
+                <svg
+                    width={size}
+                    height={size}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={className}
+                    style={style}
+                    dangerouslySetInnerHTML={{ 
+                        __html: children.map(tag => {
+                            const [tagName, attrs] = tag;
+                            const attrStr = Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ');
+                            return `<${tagName} ${attrStr}></${tagName}>`;
+                        }).join('') 
+                    }}
+                />
+            );
+        };
+
+        const Logo = ({ type = "nav" }) => {
+            return type === "nav" ? (
+                <div className="w-8 h-8 bg-[#c5a059] rounded flex items-center justify-center text-black font-black italic text-xl shadow-lg shadow-[#c5a059]/20">IH</div>
+            ) : (
+                <div className="p-10 bg-[#c5a059]/10 rounded-[3rem] border border-[#c5a059]/20 mb-6 shadow-2xl shadow-[#c5a059]/10 animate-pulse text-center inline-block">
+                    <Icon name="Target" size={100} className="text-[#c5a059]" />
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [scrollProgress, setScrollProgress] = useState(0);
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            
+            // --- LESSON STATES ---
+            const [stopHuntDepth, setStopHuntDepth] = useState(0);
+            const [liquidityTarget, setLiquidityTarget] = useState('SSL'); 
+            
+            // Lesson 5 States
+            const [staircaseStep, setStaircaseStep] = useState(0);
+            const [displacementVol, setDisplacementVol] = useState(50);
+
+            // Lesson 6 States
+            const [bullets, setBullets] = useState(2);
+            const [tradeResult, setTradeResult] = useState(null); // 'win' | 'loss'
+            const [accountHealth, setAccountHealth] = useState(100);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = (window.scrollY / totalHeight) * 100;
+                    setScrollProgress(progress);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const takeShot = () => {
+                if (bullets <= 0) return;
+                
+                // Simulate shot outcome (60% win rate)
+                const isWin = Math.random() > 0.4;
+                setBullets(b => b - 1);
+                
+                if (isWin) {
+                    setTradeResult('WIN');
+                    setAccountHealth(prev => Math.min(120, prev + 10));
+                } else {
+                    setTradeResult('MISS');
+                    setAccountHealth(prev => Math.max(0, prev - 20));
+                }
+                
+                setTimeout(() => setTradeResult(null), 2000);
+            };
+
+            const resetSim = () => {
+                setBullets(2);
+                setAccountHealth(100);
+                setTradeResult(null);
+            };
+
+            const chapters = [
+                { id: "cover", label: "START", title: "Technical Hub" },
+                { id: "lesson4", label: "LESSON 04", title: "Liquidity Engineering" },
+                { id: "lesson5", label: "LESSON 05", title: "Structure & Entry" },
+                { id: "lesson6", label: "LESSON 06", title: "Psychological Warfare" },
+                { id: "decree", label: "END", title: "The Decree" }
+            ];
+
+            return (
+                <div id="root">
+                    <div className="progress-bar" style={{ width: `${scrollProgress}%` }}></div>
+
+                    {/* Navigation */}
+                    <nav className="fixed top-0 inset-x-0 z-50 bg-[#020202]/95 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex justify-between items-center text-left">
+                        <div className="flex items-center gap-3 cursor-pointer text-left" onClick={() => window.scrollTo(0,0)}>
+                            <Logo type="nav" />
+                            <span className="font-black uppercase tracking-tighter text-white hidden sm:inline italic text-left">THE VAULT</span>
+                        </div>
+                        <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 hover:bg-white/5 rounded-lg transition-colors flex items-center gap-3 text-left">
+                            <span className="text-[10px] font-black uppercase text-zinc-500 tracking-widest hidden sm:inline italic text-left text-left">Academy Navigator</span>
+                            <Icon name={isMenuOpen ? "X" : "Menu"} className="text-zinc-400" />
+                        </button>
+                    </nav>
+
+                    {isMenuOpen && (
+                        <div className="fixed inset-0 z-[60] bg-black/98 overflow-y-auto flex flex-col p-10 pt-24 backdrop-blur-md text-left">
+                            <div className="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+                                {chapters.map((c) => (
+                                    <button 
+                                        key={c.id} onClick={() => { document.getElementById(c.id)?.scrollIntoView({ behavior: 'smooth' }); setIsMenuOpen(false); }}
+                                        className="p-6 bg-zinc-950 border border-white/5 rounded-2xl text-left hover:border-[#c5a059] transition-all group"
+                                    >
+                                        <p className="text-[#c5a059] font-black text-[9px] mb-2 text-left">{c.label}</p>
+                                        <h4 className="text-[11px] font-black text-white group-hover:text-[#c5a059] transition-colors uppercase italic leading-tight text-left m-0">{c.title}</h4>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    <main>
+                        {/* COVER */}
+                        <section id="cover" className="items-center justify-center text-center">
+                            <div className="space-y-10">
+                                <Logo type="main" />
+                                <h1 className="text-6xl md:text-[10rem] font-black text-white italic uppercase tracking-tighter leading-[0.75] mb-4 text-center">
+                                    PHASE <br/> <span className="text-transparent bg-clip-text bg-gradient-to-b from-zinc-100 to-zinc-500">TWO</span>
+                                </h1>
+                                <p className="text-xl md:text-3xl text-zinc-500 font-bold uppercase tracking-[0.4em] pt-8 italic leading-tight text-center gold-text-glow">
+                                    Tactical Execution (4-6)
+                                </p>
+                            </div>
+                        </section>
+
+                        {/* LESSON 4: LIQUIDITY ENGINEERING */}
+                        <section id="lesson4">
+                            <div className="fade-in text-left">
+                                <span className="lesson-marker">Lesson 04</span>
+                                <div className="flex items-center gap-2 text-[#c5a059] font-black text-[10px] uppercase tracking-widest mb-6 italic">
+                                    <Icon name="Droplet" size={14} /> Phase II: Liquidity Engineering
+                                </div>
+                                <h2>The "Pac-Man" Theory</h2>
+                                <p>Charts look like chaos, but they follow a simple game logic. Think of the Market Algorithm as <strong>Pac-Man.</strong></p>
+                                <p>Pac-Man doesn't wander around for fun. He moves specifically to <strong>EAT THE DOTS.</strong> In trading, those "dots" are <strong>Orders</strong> (Stop Losses). The market will always move towards the biggest pile of dots (money) before going where it actually wants to go.</p>
+                                
+                                <h3>The Two Candy Jars (BSL & SSL)</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                                    <div className="p-6 bg-green-900/10 border border-green-500/20 rounded-xl">
+                                        <h5 className="text-green-500 font-black uppercase text-sm mb-2">The Top Jar (BSL)</h5>
+                                        <p className="text-zinc-400 text-xs leading-relaxed">
+                                            <strong>"Buy-Side Liquidity"</strong><br/>
+                                            This jar sits ABOVE the High prices. People betting DOWN (Shorts) put their safety nets here. If price hits this jar, they are forced to BUY to exit. The bank sells to them.
+                                        </p>
+                                    </div>
+                                    <div className="p-6 bg-red-900/10 border border-red-500/20 rounded-xl">
+                                        <h5 className="text-red-500 font-black uppercase text-sm mb-2">The Bottom Jar (SSL)</h5>
+                                        <p className="text-zinc-400 text-xs leading-relaxed">
+                                            <strong>"Sell-Side Liquidity"</strong><br/>
+                                            This jar sits BELOW the Low prices. People betting UP (Longs) put their safety nets here. If price hits this jar, they are forced to SELL. The bank buys from them cheap.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="interactive-box text-center">
+                                    <h4 className="text-white font-black uppercase text-xs tracking-widest mb-10 text-center italic text-[#c5a059]">Liquidity Magnet Simulator</h4>
+                                    
+                                    <div className="flex justify-center gap-4 mb-8">
+                                        <button onClick={() => setLiquidityTarget('SSL')} className={`px-4 py-2 text-xs font-bold uppercase rounded border transition-all ${liquidityTarget === 'SSL' ? 'bg-red-500 text-black border-red-500' : 'border-zinc-700 text-zinc-500'}`}>Target Lows (SSL)</button>
+                                        <button onClick={() => setLiquidityTarget('BSL')} className={`px-4 py-2 text-xs font-bold uppercase rounded border transition-all ${liquidityTarget === 'BSL' ? 'bg-green-500 text-black border-green-500' : 'border-zinc-700 text-zinc-500'}`}>Target Highs (BSL)</button>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center text-left">
+                                        <div className="space-y-10">
+                                            <div className="space-y-4">
+                                                <p className="text-[10px] font-black text-zinc-500 uppercase italic tracking-widest">Pac-Man Distance</p>
+                                                <input type="range" min="0" max="100" value={stopHuntDepth} onChange={(e) => setStopHuntDepth(parseInt(e.target.value))} className="slider-custom" />
+                                                <p className="text-xs text-zinc-400 italic mt-2">
+                                                    {stopHuntDepth < 50 ? "Approaching the dots..." : stopHuntDepth < 80 ? "EATING THE DOTS (STOP HUNT)..." : "FULL BELLY -> REVERSAL"}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="visual-card bg-black h-96 flex items-center justify-center relative border-zinc-800 overflow-hidden">
+                                            {/* UPDATED VIEWBOX 0 0 400 300 TO FIX CLIPPING */}
+                                            <svg viewBox="0 0 400 300" className="w-full h-full">
+                                                {liquidityTarget === 'SSL' ? (
+                                                    <>
+                                                        {/* SSL SCENARIO - Shifted DOWN */}
+                                                        <rect x="0" y="200" width="400" height="50" fill="#ef4444" fillOpacity="0.1" />
+                                                        <text x="200" y="230" fill="#ef4444" fontSize="14" fontWeight="900" textAnchor="middle" className="uppercase tracking-widest opacity-50">$$ STOP LOSS JAR $$</text>
+                                                        <line x1="0" y1="200" x2="400" y2="200" stroke="#ef4444" strokeWidth="2" strokeDasharray="4 4" />
+                                                        
+                                                        {/* Candles */}
+                                                        <rect x="100" y="150" width="30" height="40" fill="#333" />
+                                                        <rect x="140" y="170" width="30" height="20" fill="#333" />
+                                                        
+                                                        {/* Raid Candle - Extends DOWN */}
+                                                        <rect x="180" y="160" width="30" height={40 + (stopHuntDepth * 0.8)} fill={stopHuntDepth > 80 ? "#10b981" : "#ef4444"} />
+                                                        <line x1="195" y1="160" x2="195" y2={200 + (stopHuntDepth * 0.8)} stroke={stopHuntDepth > 80 ? "#10b981" : "#ef4444"} strokeWidth="2" />
+
+                                                        {/* Reversal Arrow */}
+                                                        {stopHuntDepth > 80 && (
+                                                            <g className="animate-fade-in">
+                                                                <text x="300" y="130" fill="#10b981" fontSize="14" fontWeight="900" className="uppercase italic">PAC-MAN TURNS</text>
+                                                                <path d="M 280 230 L 300 150 L 380 100" stroke="#10b981" strokeWidth="4" fill="none" className="path-draw" />
+                                                            </g>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        {/* BSL SCENARIO - Shifted DOWN for visibility */}
+                                                        <rect x="0" y="50" width="400" height="50" fill="#10b981" fillOpacity="0.1" />
+                                                        <text x="200" y="80" fill="#10b981" fontSize="14" fontWeight="900" textAnchor="middle" className="uppercase tracking-widest opacity-50">$$ STOP LOSS JAR $$</text>
+                                                        <line x1="0" y1="100" x2="400" y2="100" stroke="#10b981" strokeWidth="2" strokeDasharray="4 4" />
+                                                        
+                                                        {/* Candles */}
+                                                        <rect x="100" y="110" width="30" height="40" fill="#333" />
+                                                        <rect x="140" y="105" width="30" height="20" fill="#333" />
+                                                        
+                                                        {/* Raid Candle - Extends UP */}
+                                                        <rect x="180" y={100 - (stopHuntDepth * 0.8)} width="30" height={40 + (stopHuntDepth * 0.8)} fill={stopHuntDepth > 80 ? "#ef4444" : "#10b981"} />
+                                                        <line x1="195" y1={100 - (stopHuntDepth * 0.8)} x2="195" y2="140" stroke={stopHuntDepth > 80 ? "#ef4444" : "#10b981"} strokeWidth="2" />
+
+                                                        {stopHuntDepth > 80 && (
+                                                            <g className="animate-fade-in">
+                                                                <text x="300" y="200" fill="#ef4444" fontSize="14" fontWeight="900" className="uppercase italic">PAC-MAN TURNS</text>
+                                                                <path d="M 280 70 L 300 170 L 380 230" stroke="#ef4444" strokeWidth="4" fill="none" className="path-draw" />
+                                                            </g>
+                                                        )}
+                                                    </>
+                                                )}
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="master-sidebar border-red-500 bg-red-500/[0.02]">
+                                    <span className="pro-tip">Concept: Inducement</span>
+                                    <h4 className="text-red-500 italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="Zap" size={16}/> The Judas Swing</h4>
+                                    <p className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest leading-loose italic">
+                                        At 9:30 AM (New York Open), the algorithm often creates a fake move. It pushes price UP to make you buy, only to immediately crash it DOWN to eat your stop loss. This fake move is called the <strong>Judas Swing.</strong>
+                                        <br/><br/>
+                                        <strong>The Rule:</strong> If price shoots up at 9:30 AM, assume it's a trap until 10:00 AM.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* LESSON 5: STRUCTURE & ENTRY */}
+                        <section id="lesson5">
+                            <div className="fade-in text-left">
+                                <span className="lesson-marker">Lesson 05</span>
+                                <div className="flex items-center gap-2 text-[#c5a059] font-black text-[10px] uppercase tracking-widest mb-6 italic">
+                                    <Icon name="Crosshair" size={14} /> Phase II: Structure & Entry
+                                </div>
+                                <h2>The Sniper Entry</h2>
+                                <p>We do not guess. We wait for a specific sequence of events. We wait for the <strong>Broken Staircase</strong> (Market Structure Shift) and the <strong>Giant's Footprint</strong> (Fair Value Gap).</p>
+                                
+                                <h3>The FVG (Giant's Footprint)</h3>
+                                <p>When institutions buy, they buy SO fast that they leave a "Gap" in the chart. Imagine a giant running through mud. He leaves massive footprints. 
+                                <br/><br/>
+                                The market is algorithmic. It <strong>MUST</strong> come back to fill that footprint before moving higher. That is where we place our limit order.</p>
+
+                                <div className="interactive-box text-center">
+                                    <h4 className="text-white font-black uppercase text-xs tracking-widest mb-10 text-center italic text-[#c5a059]">Trade Story Mode: The Setup</h4>
+                                    
+                                    <div className="flex justify-center mb-8">
+                                        <div className="flex items-center gap-2">
+                                            {[0, 1, 2, 3].map(step => (
+                                                <div key={step} className={`w-3 h-3 rounded-full ${staircaseStep >= step ? 'bg-[#c5a059]' : 'bg-zinc-800'}`}></div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="visual-card bg-black h-96 flex items-center justify-center relative border-zinc-800 overflow-hidden">
+                                        {/* EXPANDED VIEWBOX 0 0 600 400 TO FIX CLIPPING */}
+                                        <svg viewBox="0 0 600 400" className="w-full h-full">
+                                            {/* Step 0: Trend - SHIFTED UP */}
+                                            <g opacity={staircaseStep >= 0 ? 1 : 0.2}>
+                                                <path d="M 50 150 L 100 100 L 150 130 L 200 50" stroke="#333" strokeWidth="3" fill="none" />
+                                                <circle cx="150" cy="130" r="5" fill="#333" />
+                                                <text x="140" y="160" fill="#666" fontSize="12" className="uppercase font-mono">Floor (HL)</text>
+                                            </g>
+
+                                            {/* Step 1: The Break - SHIFTED UP */}
+                                            {staircaseStep >= 1 && (
+                                                <g className="animate-fade-in">
+                                                    <path d="M 200 50 L 250 200" stroke="#ef4444" strokeWidth="5" fill="none" className="path-draw" />
+                                                    <line x1="120" y1="130" x2="280" y2="130" stroke="#fff" strokeWidth="2" strokeDasharray="6 6" />
+                                                    <text x="290" y="135" fill="#ef4444" fontSize="14" fontWeight="900" className="uppercase italic">FLOOR BROKEN!</text>
+                                                </g>
+                                            )}
+
+                                            {/* Step 2: The Gap - SHIFTED UP */}
+                                            {staircaseStep >= 2 && (
+                                                <g className="animate-fade-in">
+                                                    <rect x="230" y="100" width="60" height="40" fill="#c5a059" fillOpacity="0.2" className="animate-pulse" />
+                                                    <text x="300" y="120" fill="#c5a059" fontSize="14" fontWeight="900" className="uppercase italic">THE MAGNET (GAP)</text>
+                                                    <line x1="230" y1="120" x2="290" y2="120" stroke="#fff" strokeWidth="1" strokeDasharray="2 2" />
+                                                </g>
+                                            )}
+
+                                            {/* Step 3: Entry - SHIFTED UP */}
+                                            {staircaseStep >= 3 && (
+                                                <g className="animate-fade-in">
+                                                    <path d="M 250 200 L 270 120" stroke="#333" strokeWidth="3" fill="none" />
+                                                    <circle cx="270" cy="120" r="10" fill="#10b981" className="animate-ping" />
+                                                    <circle cx="270" cy="120" r="5" fill="#fff" />
+                                                    <text x="290" y="100" fill="#10b981" fontSize="16" fontWeight="900" className="uppercase italic">SNIPER ENTRY</text>
+                                                    <path d="M 270 120 L 400 280" stroke="#10b981" strokeWidth="5" fill="none" className="path-draw" />
+                                                </g>
+                                            )}
+                                        </svg>
+                                        
+                                        <div className="absolute bottom-8 flex gap-4">
+                                            <button 
+                                                onClick={() => setStaircaseStep(prev => Math.max(0, prev - 1))}
+                                                className="px-6 py-2 bg-zinc-800 rounded-lg text-xs font-bold uppercase hover:bg-zinc-700"
+                                            >
+                                                Back
+                                            </button>
+                                            <button 
+                                                onClick={() => setStaircaseStep(prev => Math.min(3, prev + 1))}
+                                                className="px-6 py-2 bg-[#c5a059] text-black rounded-lg text-xs font-bold uppercase hover:bg-white"
+                                            >
+                                                {staircaseStep === 3 ? "Complete" : "Next Step"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="strategy-card">
+                                    <h4 className="text-green-500 italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="Target" size={16}/> The "Silver Bullet" Strategy</h4>
+                                    <p className="text-zinc-400 text-xs font-bold uppercase tracking-widest leading-loose italic mb-4">
+                                        This is one of the highest probability setups in the entire market. It relies on TIME and PRICE.
+                                    </p>
+                                    <ul className="text-zinc-400 text-[11px] leading-loose list-disc pl-5">
+                                        <li><strong>Time:</strong> 10:00 AM - 11:00 AM (New York Time).</li>
+                                        <li><strong>Setup:</strong> Wait for a Liquidity Raid (Stop Hunt) of a previous High or Low.</li>
+                                        <li><strong>Trigger:</strong> Wait for a Market Structure Shift (Broken Floor) leaving a Fair Value Gap.</li>
+                                        <li><strong>Execution:</strong> Enter on the return to the Gap. Target the opposing liquidity pool.</li>
+                                    </ul>
+                                </div>
+
+                                <h3>The Unicorn Model</h3>
+                                <p>This is when a <strong>Breaker Block</strong> (a failed order block that broke) aligns perfectly with a <strong>Fair Value Gap.</strong> When these two levels overlap, it creates a concrete wall of support. It is the strongest entry signal we have.</p>
+
+                                <div className="interactive-box text-center">
+                                    <h4 className="text-white font-black uppercase text-xs tracking-widest mb-10 text-center italic text-[#c5a059]">Displacement Engine (FVG Finder)</h4>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center text-left">
+                                        <div className="space-y-10">
+                                            <div className="space-y-4">
+                                                <p className="text-[10px] font-black text-zinc-500 uppercase italic tracking-widest">Institutional Volume</p>
+                                                <input type="range" min="0" max="100" value={displacementVol} onChange={(e) => setDisplacementVol(parseInt(e.target.value))} className="slider-custom" />
+                                                <p className="text-4xl font-black text-white italic font-mono tracking-tighter">{displacementVol}%</p>
+                                                <p className="text-xs text-zinc-400 italic mt-2">
+                                                    Increase volume to generate an imbalance (Gap) between Candle 1 High and Candle 3 Low.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="visual-card bg-black h-96 flex items-center justify-center relative border-[#c5a059]/10 overflow-hidden">
+                                            {/* UPDATED VIEWBOX 0 0 300 300 TO FIX CLIPPING */}
+                                            <svg viewBox="0 0 300 300" className="w-full h-full">
+                                                {/* Candle 1 - Shifted DOWN */}
+                                                <rect x="50" y="150" width="20" height="30" fill="#333" />
+                                                <line x1="60" y1="140" x2="60" y2="190" stroke="#333" strokeWidth="2" />
+                                                <text x="30" y="145" fill="#666" fontSize="8" className="uppercase font-mono">Candle 1 High</text>
+                                                
+                                                {/* Candle 2 (Displacement) - Shifted DOWN */}
+                                                <rect x="100" y={150 - displacementVol} width="20" height={30 + displacementVol} fill="#c5a059" />
+                                                
+                                                {/* Candle 3 - Shifted DOWN */}
+                                                <rect x="150" y={120 - displacementVol} width="20" height="30" fill="#333" />
+                                                <line x1="160" y1={110 - displacementVol} x2="160" y2={160 - displacementVol} stroke="#333" strokeWidth="2" />
+                                                <text x="180" y={160 - displacementVol + 5} fill="#666" fontSize="8" className="uppercase font-mono">Candle 3 Low</text>
+
+                                                {/* The FVG Box */}
+                                                {displacementVol > 40 && (
+                                                    <g className="animate-pulse">
+                                                        <rect x="70" y={140} width="90" height={(160 - displacementVol) - 140} fill="#c5a059" fillOpacity="0.2" />
+                                                        <text x="180" y="150" fill="#c5a059" fontSize="10" fontWeight="900" className="uppercase italic">Fair Value Gap</text>
+                                                        
+                                                        {/* CE Line */}
+                                                        <line x1="70" y1={140 + ((160 - displacementVol - 140)/2)} x2="160" y2={140 + ((160 - displacementVol - 140)/2)} stroke="#fff" strokeWidth="1" strokeDasharray="2 2" />
+                                                        <text x="170" y={140 + ((160 - displacementVol - 140)/2) + 3} fill="#fff" fontSize="8" className="uppercase font-mono">50% C.E. (Entry)</text>
+                                                    </g>
+                                                )}
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="master-sidebar border-[#c5a059] bg-[#c5a059]/[0.02]">
+                                    <span className="pro-tip">Confirmation Protocol</span>
+                                    <h4 className="text-[#c5a059] italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="CheckSquare" size={16}/> Checklist: Is the Trade Valid?</h4>
+                                    <ul className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest leading-loose italic list-disc pl-5">
+                                        <li><strong>Did we grab liquidity?</strong> (Did Pac-Man eat the dots?)</li>
+                                        <li><strong>Did we break structure?</strong> (Did the floor break?)</li>
+                                        <li><strong>Is there a Gap?</strong> (Did the giant leave a footprint?)</li>
+                                        <li><strong>Is it the right time?</strong> (Is it 10am - 11am?)</li>
+                                    </ul>
+                                </div>
+
+                                <div className="psychology-card">
+                                    <h4 className="text-[#0ea5e9] italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="Shield" size={16}/> Invalidation: When Are You Wrong?</h4>
+                                    <p className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest leading-loose italic">
+                                        Trading is not about being right; it's about knowing when you are wrong fast. 
+                                        <br/>
+                                        <strong>The Rule:</strong> If price breaks the "Stomping Foot" (The High of the candle that made the gap), the trade is dead. Get out. Do not hope. The stairs are fixed, and the giant is gone.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* LESSON 6: PSYCHOLOGICAL WARFARE */}
+                        <section id="lesson6">
+                            <div className="fade-in text-left">
+                                <span className="lesson-marker">Lesson 06</span>
+                                <div className="flex items-center gap-2 text-[#c5a059] font-black text-[10px] uppercase tracking-widest mb-6 italic">
+                                    <Icon name="Brain" size={14} /> Phase II: Psychological Warfare
+                                </div>
+                                <h2>The Sniper vs The Machine Gunner</h2>
+                                <p>Imagine you are in a war. You have a rifle and only <strong>2 bullets.</strong></p>
+                                <p><strong>The Machine Gunner (The Gambler):</strong> Sees movement in the bushes. Gets scared. Closes eyes. Holds the trigger down. <em>Rat-tat-tat-tat.</em> He runs out of ammo (money) in 5 minutes. He hits nothing. He goes home broke.</p>
+                                <p><strong>The Sniper (The Operator):</strong> Lies in the mud for 3 days. Waits. Waits. Waits. Sees the target. Checks the wind (Trend). Checks the distance (Risk). Takes a deep breath. <strong>One shot. One kill.</strong> Goes home rich.</p>
+
+                                <div className="interactive-box text-center">
+                                    <h4 className="text-white font-black uppercase text-xs tracking-widest mb-10 text-center italic text-[#c5a059]">Sniper Simulator</h4>
+                                    
+                                    <div className="flex justify-between items-center bg-zinc-900 p-6 rounded-2xl mb-8 border border-zinc-800">
+                                        <div className="text-left">
+                                            <p className="text-[10px] text-zinc-500 uppercase font-black">Ammo (Trades Left)</p>
+                                            <div className="flex gap-2 mt-2">
+                                                {[...Array(2)].map((_, i) => (
+                                                    <div key={i} className={`w-4 h-12 rounded-sm ${i < bullets ? 'bg-[#c5a059]' : 'bg-zinc-800 border border-zinc-700'}`}></div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-[10px] text-zinc-500 uppercase font-black">Account Health</p>
+                                            <p className={`text-2xl font-mono font-black ${accountHealth > 100 ? 'text-green-500' : accountHealth < 50 ? 'text-red-500' : 'text-white'}`}>{accountHealth}%</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="visual-card bg-black h-96 flex items-center justify-center relative border-white/5 overflow-hidden">
+                                        {bullets > 0 ? (
+                                            <>
+                                                {/* Crosshair */}
+                                                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                                    <div className="w-[1px] h-full bg-[#c5a059]/30"></div>
+                                                    <div className="h-[1px] w-full bg-[#c5a059]/30 absolute"></div>
+                                                    <div className="w-64 h-64 border border-[#c5a059]/30 rounded-full flex items-center justify-center">
+                                                        <div className="w-2 h-2 bg-[#c5a059] rounded-full"></div>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* Target */}
+                                                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-pulse">
+                                                    <div className="text-center space-y-4">
+                                                        <p className="text-xs text-zinc-500 font-mono">TARGET ACQUIRED: FVG + MSS</p>
+                                                        <button 
+                                                            onClick={takeShot}
+                                                            className="px-10 py-4 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-widest rounded-full shadow-[0_0_50px_rgba(220,38,38,0.5)] active:scale-95 transition-all"
+                                                        >
+                                                            TAKE THE SHOT
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                {/* Result Overlay */}
+                                                {tradeResult && (
+                                                    <div className="absolute inset-0 bg-black/80 flex items-center justify-center z-20 backdrop-blur-sm animate-fade-in">
+                                                        <h2 className={`text-6xl font-black italic ${tradeResult === 'WIN' ? 'text-green-500' : 'text-red-500'}`}>
+                                                            {tradeResult === 'WIN' ? 'TARGET DESTROYED' : 'MISSED'}
+                                                        </h2>
+                                                    </div>
+                                                )}
+                                            </>
+                                        ) : (
+                                            <div className="text-center space-y-4">
+                                                <Icon name="Lock" size={64} className="text-red-500 mx-auto" />
+                                                <h3 className="text-red-500 text-2xl">TERMINAL LOCKED</h3>
+                                                <p className="text-zinc-400">You are out of ammo. Walk away or blow up the account.</p>
+                                                <button onClick={resetSim} className="text-xs text-zinc-600 underline hover:text-white">Reset Simulation</button>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <h3>The Poker Analogy</h3>
+                                <p>Professional Poker players fold 80% of their hands. They sit there, bored, watching other people lose money. They only bet when they have Aces or Kings.</p>
+                                <p><strong>Trading is Poker.</strong> You don't have to play every candle. You can fold (do nothing) for 3 hours. The market cannot force you to lose money; only YOU can force yourself to click the button on a bad hand.</p>
+
+                                <div className="master-sidebar border-green-500 bg-green-500/[0.02]">
+                                    <span className="pro-tip">Paradigm Shift</span>
+                                    <h4 className="text-green-500 italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="Shuffle" size={16}/> The Casino Paradigm</h4>
+                                    <p className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest leading-loose italic">
+                                        The Casino doesn't care if you win a hand of Blackjack. They know that over 1,000 hands, the math guarantees they win.
+                                        <br/><br/>
+                                        <strong>Be the Casino, not the Player.</strong>
+                                        <br/>Stop trying to "Win" every trade. Just execute your edge. If you lose, it's just a business expense. Over 20 trades, your edge will print money.
+                                    </p>
+                                </div>
+
+                                <div className="psychology-card">
+                                    <h4 className="text-[#0ea5e9] italic text-sm mb-4 font-black flex items-center gap-2"><Icon name="Shield" size={16}/> Drawdown Protocol: How to Survive</h4>
+                                    <p className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest leading-loose italic">
+                                        When you lose 3 trades in a row (and you will), your brain breaks. You enter "Revenge Mode."
+                                        <br/>
+                                        <strong>The Protocol:</strong> If you lose 3 days in a row, cut your position size by 50%. Earn the right to trade big again. Stop digging the hole deeper.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* FINAL DECREE */}
+                        <section id="decree" className="items-center justify-center text-center border-none">
+                            <div className="w-24 h-1 bg-[#c5a059] mx-auto mb-12"></div>
+                            <h2 className="text-5xl md:text-[7rem] leading-none italic uppercase font-black tracking-tighter">THE ASCENSION</h2>
+                            <p className="text-2xl text-zinc-300 font-medium italic mt-12 max-w-2xl mx-auto text-center leading-relaxed">
+                                "The Civilian chases money and finds misery. <br/><br/> The Operator chases excellence, executes the code without emotion, and finds that money was following them the whole time."
+                            </p>
+                            <button onClick={() => window.scrollTo(0,0)} className="bg-[#c5a059] text-black px-16 py-6 rounded-2xl font-black uppercase tracking-[0.3em] text-sm italic hover:bg-white active:scale-95 transition-all shadow-2xl shadow-[#c5a059]/20 mt-12 mx-auto">RESTART PROTOCOL</button>
+                        </section>
+                    </main>
+
+                    {/* Quick Access Menu Button */}
+                    <button onClick={() => setIsMenuOpen(true)} className="fixed bottom-8 right-8 z-50 p-6 bg-[#c5a059] text-black rounded-full shadow-2xl shadow-[#c5a059]/30 active:scale-90 transition-transform">
+                        <Icon name="Menu" size={28} />
+                    </button>
+                </div>
+            );
+        };
+
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>
